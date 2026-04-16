@@ -1,0 +1,161 @@
+/* ── Layout ───────────────────────────────────────────────────── */
+.metrics-dashboard {
+  font-family: system-ui, sans-serif;
+  max-width: 640px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.metrics-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.metrics-header h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+  color: #1a1a2e;
+}
+
+.account-id {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #888;
+}
+
+/* ── Reload button ────────────────────────────────────────────── */
+.reload-btn {
+  padding: 0.45rem 1rem;
+  border: 2px solid #4f46e5;
+  border-radius: 8px;
+  background: transparent;
+  color: #4f46e5;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.reload-btn:hover:not(:disabled) {
+  background: #4f46e5;
+  color: #fff;
+}
+
+.reload-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ── VIP badge ────────────────────────────────────────────────── */
+.label-badge {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: #e0e7ff;
+  color: #4f46e5;
+}
+
+.label-badge.vip {
+  background: #fef9c3;
+  color: #a16207;
+}
+
+/* ── Metric cards ─────────────────────────────────────────────── */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem;
+  border-radius: 10px;
+  background: #f5f7ff;
+  border: 1px solid #e0e7ff;
+}
+
+.metric-icon {
+  font-size: 1.4rem;
+}
+
+.metric-label {
+  font-size: 0.75rem;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.metric-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+/* ── Skeleton loader ──────────────────────────────────────────── */
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.skeleton-card {
+  padding: 1rem;
+  border-radius: 10px;
+  background: #f5f7ff;
+  border: 1px solid #e0e7ff;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.skeleton-label,
+.skeleton-value {
+  border-radius: 6px;
+  background: linear-gradient(90deg, #e0e7ff 25%, #c7d2fe 50%, #e0e7ff 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+.skeleton-label {
+  height: 12px;
+  width: 60%;
+}
+
+.skeleton-value {
+  height: 28px;
+  width: 80%;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Error banner ─────────────────────────────────────────────── */
+.error-banner {
+  padding: 1rem;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+
+.error-banner p {
+  margin: 0 0 0.25rem;
+  font-weight: 600;
+}
+
+.error-banner small {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}

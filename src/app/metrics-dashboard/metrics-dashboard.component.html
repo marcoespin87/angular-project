@@ -1,0 +1,62 @@
+<section class="metrics-dashboard">
+
+  <header class="metrics-header">
+    <div>
+      <h2>Métricas de cuenta</h2>
+      <p class="account-id">ID: {{ accountId() }}</p>
+    </div>
+    <button class="reload-btn" (click)="reload()" [disabled]="metricsResource.isLoading()">
+      ↻ Recargar
+    </button>
+  </header>
+
+  <!-- ── Loading state (skeleton loader) ── -->
+  @if (metricsResource.isLoading()) {
+    <div class="skeleton-grid" aria-busy="true" aria-label="Cargando métricas...">
+      @for (item of [1, 2, 3]; track item) {
+        <div class="skeleton-card">
+          <div class="skeleton-label"></div>
+          <div class="skeleton-value"></div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- ── Error state ── -->
+  @else if (metricsResource.error()) {
+    <div class="error-banner" role="alert">
+      <p>No se pudieron cargar las métricas. Intenta nuevamente.</p>
+      <small>{{ metricsResource.error() }}</small>
+    </div>
+  }
+
+  <!-- ── Success state ── -->
+  @else if (metricsResource.hasValue()) {
+    <div class="label-badge" [class.vip]="accountLabel().includes('VIP')">
+      {{ accountLabel() }}
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <span class="metric-icon">💳</span>
+        <span class="metric-label">Transacciones</span>
+        <span class="metric-value">{{ metricsResource.value()!.transactions }}</span>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-icon">💰</span>
+        <span class="metric-label">Saldo</span>
+        <span class="metric-value">
+          {{ metricsResource.value()!.balance | number:'1.2-2' }} USD
+        </span>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-icon">⭐</span>
+        <span class="metric-label">Puntos</span>
+        <span class="metric-value">{{ metricsResource.value()!.points | number }}</span>
+      </div>
+    </div>
+  }
+
+</section>
